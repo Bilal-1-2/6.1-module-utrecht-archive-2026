@@ -1,0 +1,6 @@
+# Geen scripts uitvoeren in de uploadmap (alleen media).
+<FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+php_flag engine off
+Options -Indexes -ExecCGI

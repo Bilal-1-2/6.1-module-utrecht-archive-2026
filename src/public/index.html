@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De Oudegracht – Het Utrechts Archief</title>
+  <meta name="description" content="Interactieve film over de Oudegracht voor de expositie van Het Utrechts Archief.">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#bediening">Naar de bediening</a>
+
+  <main class="stage" id="stage">
+    <!-- Beeld: echte video, of een getekende demo-film zolang de video nog niet is aangeleverd -->
+    <div class="screen" id="screen">
+      <video id="video" class="screen__video" playsinline muted preload="auto" hidden></video>
+      <canvas id="film" class="screen__film" aria-hidden="true" hidden></canvas>
+      <div class="screen__shade" aria-hidden="true"></div>
+
+      <!-- Sleepvlak: horizontaal slepen verplaatst het tijdstip. Knoppen zijn altijd het alternatief. -->
+      <div class="scrub" id="scrub" aria-hidden="true">
+        <p class="scrub__hint" id="scrub-hint"><span class="slashes">/ /</span> <span data-text="sleep_hint">Sleep over het beeld om door de film te gaan</span></p>
+        <p class="scrub__bubble" id="scrub-bubble" hidden></p>
+      </div>
+
+      <p class="video-error" id="video-error" role="status" hidden data-text="fout_video"></p>
+
+      <button class="hotspot" id="hotspot" type="button" hidden>
+        <span class="hotspot__ring" aria-hidden="true"></span>
+        <img class="hotspot__thumb" id="hotspot-thumb" alt="" hidden>
+        <span class="hotspot__body">
+          <span class="hotspot__title" id="hotspot-title"></span>
+          <span class="hotspot__more" data-text="knop_meer">Tik voor meer</span>
+        </span>
+      </button>
+
+      <button class="arrow arrow--prev" id="btn-prev" type="button" data-label="knop_vorige" aria-label="Vorige stop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4 7.5 12l8 8"/></svg>
+      </button>
+      <button class="arrow arrow--next" id="btn-next" type="button" data-label="knop_volgende" aria-label="Volgende stop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 4 8 8-8 8"/></svg>
+      </button>
+    </div>
+
+    <header class="topbar">
+      <!-- Plaatshouder: vervang door het officiële logobestand van Het Utrechts Archief (assets/img/) -->
+      <div class="logo" role="img" aria-label="Het Utrechts Archief">
+        <span class="logo__line">Het Utrechts</span>
+        <span class="logo__line">Archief</span>
+      </div>
+      <nav class="topbar__actions" aria-label="Instellingen">
+        <div class="langs" id="langs" role="group" aria-label="Taal / Language"></div>
+        <button class="btn btn--light" id="btn-subs" type="button" aria-pressed="true" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6.5 13h4M12.5 13h5M6.5 16h7"/></svg>
+          <span data-text="knop_ondertitels">Ondertitels</span>
+        </button>
+        <button class="btn btn--light" id="btn-sound" type="button" aria-pressed="false">
+          <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16.5 9.5 5 5M21.5 9.5l-5 5"/></svg>
+          <span id="sound-label">Geluid uit</span>
+        </button>
+        <button class="btn btn--light" id="btn-colofon" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" class="fill"/></svg>
+          <span data-text="knop_colofon">Info</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="controls" id="bediening" aria-label="Bediening">
+      <div class="timeline">
+        <button class="btn btn--gold btn--play" id="btn-play" type="button">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" class="fill"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" class="fill"/></svg>
+          <span id="play-label">Pauze</span>
+        </button>
+        <div class="track" id="track" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00" data-label="label_tijdlijn" aria-label="Tijdlijn van de film">
+          <div class="track__rail" aria-hidden="true">
+            <div class="track__fill" id="track-fill"></div>
+          </div>
+          <div class="track__thumb" id="track-thumb" aria-hidden="true"></div>
+        </div>
+        <ol class="marks" id="marks" aria-label="Stops"></ol>
+        <p class="time" aria-hidden="true"><span id="time-now">0:00</span> / <span id="time-total">0:00</span></p>
+      </div>
+
+      <div class="infobar">
+        <figure class="minimap">
+          <svg id="minimap" viewBox="0 0 100 100" role="group" data-label="label_kaart" aria-label="Kaart van de route"></svg>
+          <figcaption class="visually-hidden" data-text="label_kaart">Kaart van de route</figcaption>
+        </figure>
+        <p class="chapter" aria-live="off">
+          <span class="chapter__label" data-text="label_hoofdstuk">Nu:</span>
+          <span class="chapter__name" id="chapter-name"></span>
+        </p>
+        <button class="btn btn--light" id="btn-help" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5"/><circle cx="12" cy="17" r=".6" class="fill"/></svg>
+          <span data-text="knop_hulp">Hoe werkt dit?</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="reset-warning" id="reset-warning" role="alertdialog" aria-labelledby="reset-text" hidden>
+      <p id="reset-text" data-text="reset_melding">Niemand aan het scherm? Over 10 seconden begint de film opnieuw.</p>
+      <button class="btn btn--gold" id="btn-still-here" type="button" data-text="knop_nog_hier">Ik ben er nog</button>
+    </div>
+  </main>
+
+  <!-- Start-pop-up / attract mode: de film speelt erachter stil door -->
+  <dialog class="dialog dialog--intro" id="dlg-intro" aria-labelledby="intro-title">
+    <div class="dialog__inner">
+      <p class="dialog__kicker"><span class="slashes">/ /</span> Het Utrechts Archief</p>
+      <h1 class="dialog__title" id="intro-title" data-text="intro_titel">Ontdek de Oudegracht</h1>
+      <div class="dialog__text" data-rich="intro_tekst"></div>
+      <form method="dialog">
+        <button class="btn btn--gold btn--big" id="btn-start" value="start" data-text="knop_start" autofocus>Start</button>
+      </form>
+      <div class="dialog__langs langs" id="intro-langs" role="group" aria-label="Taal / Language"></div>
+    </div>
+  </dialog>
+
+  <!-- Hotspot-paneel -->
+  <dialog class="dialog dialog--panel" id="dlg-stop" aria-labelledby="stop-title">
+    <form method="dialog" class="dialog__close-form">
+      <button class="btn btn--icon dialog__close" type="submit" data-label="knop_sluiten" aria-label="Sluiten">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <div class="panel">
+      <div class="panel__media" id="stop-media" hidden>
+        <figure class="panel__figure">
+          <img id="stop-img" alt="">
+          <figcaption class="panel__caption"><span id="stop-count"></span> <span data-text="label_bron">Beeld: Het Utrechts Archief</span></figcaption>
+        </figure>
+        <!-- Miniaturen: tik om een andere archiefafbeelding te tonen -->
+        <ul class="thumbs" id="stop-thumbs"></ul>
+      </div>
+      <div class="panel__body">
+        <p class="dialog__kicker"><span class="slashes">/ /</span> <span id="stop-time"></span></p>
+        <h2 class="dialog__title" id="stop-title"></h2>
+        <div class="dialog__text" id="stop-text"></div>
+        <button class="btn btn--light btn--outline" id="btn-listen" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
+          <span data-text="knop_luister">Luister</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Colofon -->
+  <dialog class="dialog dialog--colofon" id="dlg-colofon" aria-labelledby="colofon-title">
+    <form method="dialog" class="dialog__close-form">
+      <button class="btn btn--icon dialog__close" type="submit" data-label="knop_sluiten" aria-label="Sluiten">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <div class="dialog__inner">
+      <div class="logo logo--large" role="img" aria-label="Het Utrechts Archief">
+        <span class="logo__line">Het Utrechts</span>
+        <span class="logo__line">Archief</span>
+      </div>
+      <h2 class="dialog__title" id="colofon-title" data-text="colofon_titel">Over deze applicatie</h2>
+      <div class="dialog__text" data-rich="colofon_tekst"></div>
+    </div>
+  </dialog>
+
+  <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
+  <audio id="stop-audio" preload="none"></audio>
+</body>
+</html>

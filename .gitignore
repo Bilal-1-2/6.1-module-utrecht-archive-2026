@@ -3,3 +3,9 @@
 
 # Ada Library Information
 *.ali
+
+# Lokale configuratie (wachtwoorden) en geüploade media
+src/includes/config.local.php
+src/public/uploads/*
+!src/public/uploads/.htaccess
+!src/public/uploads/.gitkeep

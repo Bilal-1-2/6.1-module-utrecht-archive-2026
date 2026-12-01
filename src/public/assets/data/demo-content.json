@@ -1,0 +1,366 @@
+{
+    "_opmerking": "Gegenereerd door database/import-bronmateriaal.php. Wordt alleen gebruikt als de PHP-API niet bereikbaar is.",
+    "languages": [
+        {
+            "code": "nl",
+            "naam": "Nederlands",
+            "standaard": true
+        },
+        {
+            "code": "en",
+            "naam": "English",
+            "standaard": false
+        }
+    ],
+    "video": {
+        "titel": "Een vaart door de Utrechtsche grachten (1929)",
+        "src": "uploads/oudegracht-1929.mp4",
+        "poster": null,
+        "duur": 182.8,
+        "ondertitels": [
+            {
+                "lang": "en",
+                "label": "English",
+                "src": "uploads/oudegracht-1929-en.vtt"
+            }
+        ]
+    },
+    "stops": [
+        {
+            "id": 1,
+            "tijd": 4,
+            "x": 54,
+            "y": 96,
+            "geluid": null,
+            "afbeeldingen": []
+        },
+        {
+            "id": 2,
+            "tijd": 12,
+            "x": 53,
+            "y": 88,
+            "geluid": null,
+            "afbeeldingen": [
+                {
+                    "src": "uploads/hua-1-1.jpg",
+                    "bestand": "hua-1-1.jpg"
+                },
+                {
+                    "src": "uploads/hua-1-2.jpg",
+                    "bestand": "hua-1-2.jpg"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "tijd": 28,
+            "x": 52,
+            "y": 82,
+            "geluid": null,
+            "afbeeldingen": [
+                {
+                    "src": "uploads/hua-1a.jpg",
+                    "bestand": "hua-1a.jpg"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "tijd": 42,
+            "x": 51,
+            "y": 76,
+            "geluid": null,
+            "afbeeldingen": [
+                {
+                    "src": "uploads/hua-1b.jpg",
+                    "bestand": "hua-1b.jpg"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "tijd": 62,
+            "x": 49,
+            "y": 64,
+            "geluid": null,
+            "afbeeldingen": [
+                {
+                    "src": "uploads/hua-1c2.jpg",
+                    "bestand": "hua-1c2.jpg"
+                },
+                {
+                    "src": "uploads/hua-1c5.jpg",
+                    "bestand": "hua-1c5.jpg"
+                },
+                {
+                    "src": "uploads/hua-1c3.jpg",
+                    "bestand": "hua-1c3.jpg"
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "tijd": 78,
+            "x": 47,
+            "y": 50,
+            "geluid": null,
+            "afbeeldingen": [
+                {
+                    "src": "uploads/hua-2-3.jpg",
+                    "bestand": "hua-2-3.jpg"
+                },
+                {
+                    "src": "uploads/hua-2-1.jpg",
+                    "bestand": "hua-2-1.jpg"
+                },
+                {
+                    "src": "uploads/hua-2-2.jpg",
+                    "bestand": "hua-2-2.jpg"
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "tijd": 106,
+            "x": 45,
+            "y": 37,
+            "geluid": null,
+            "afbeeldingen": [
+                {
+                    "src": "uploads/hua-2a.jpg",
+                    "bestand": "hua-2a.jpg"
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "tijd": 113,
+            "x": 44,
+            "y": 28,
+            "geluid": null,
+            "afbeeldingen": [
+                {
+                    "src": "uploads/hua-3-1.jpg",
+                    "bestand": "hua-3-1.jpg"
+                },
+                {
+                    "src": "uploads/hua-3-4.jpg",
+                    "bestand": "hua-3-4.jpg"
+                },
+                {
+                    "src": "uploads/hua-3-2.jpg",
+                    "bestand": "hua-3-2.jpg"
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "tijd": 135,
+            "x": 45,
+            "y": 12,
+            "geluid": null,
+            "afbeeldingen": [
+                {
+                    "src": "uploads/hua-5-4.jpg",
+                    "bestand": "hua-5-4.jpg"
+                },
+                {
+                    "src": "uploads/hua-5-1.jpg",
+                    "bestand": "hua-5-1.jpg"
+                },
+                {
+                    "src": "uploads/hua-5-3.jpg",
+                    "bestand": "hua-5-3.jpg"
+                }
+            ]
+        }
+    ],
+    "vertalingen": {
+        "nl": {
+            "stops": {
+                "1": {
+                    "titel": "Een vaart over de Oudegracht",
+                    "tekst": "Tussen de Gaardbrug en de Bezembrug ligt een bijzonder stuk van de Utrechtse Oudegracht. Je vindt er historische bruggen, oude handelshuizen, werfkelders en sporen van het middeleeuwse handelsleven. Een aantal plekken worden tijdens het boottochtje uitgelicht.\n\nDe beelden komen uit de film ‘Utrecht, zooals u het niet kent’ uit 1929."
+                },
+                "2": {
+                    "titel": "De Gaardbrug",
+                    "tekst": "De Gaardbrug is een van de bruggen over de Utrechtse Oudegracht en ontleent haar naam aan de vroegere bisschoppelijke tuin, die ook wel de ‘gaard’ werd genoemd.\n\nVanaf de brug is er zicht op de Oudegracht en de Domtoren, dit maakt het een populaire plek om foto’s te maken."
+                },
+                "3": {
+                    "titel": "De middeleeuwse werven en werfkelders",
+                    "tekst": "Langs de gracht zie je de bijzondere combinatie van een hoger gelegen straat en een lager gelegen werf aan het water.\n\nHandelaren gebruikten de werfkelders om goederen op te slaan en rechtstreeks vanaf schepen aan te voeren. Zo groeide de Oudegracht uit tot een belangrijke handelsroute door de stad."
+                },
+                "4": {
+                    "titel": "Café De Postillon",
+                    "tekst": "Bij de Gaardbrug, op Oudegracht 148, staat het hoekpand van Café De Postillon."
+                },
+                "5": {
+                    "titel": "Lijnmarkt en Lichte Gaard",
+                    "tekst": "Na de Gaardbrug vaar je langs de Lijnmarkt en de Lichte Gaard.\n\nOp de oude foto’s en ansichtkaarten zie je hoe de huizen, werven en werfkelders langs dit stuk van de gracht er vroeger uitzagen."
+                },
+                "6": {
+                    "titel": "De Maartensbrug",
+                    "tekst": "De Maartensbrug is de oudste brug over de Utrechtse Oudegracht. De brug werd oorspronkelijk de Borchbrug genoemd, omdat hij toegang gaf tot de bisschoppelijke burcht op de plek van het huidige Domplein.\n\nDe eerste stenen brug werd in 1404 gebouwd en in 1906 verbreed om ruimte te maken voor het toenemende verkeer en de paardentram. De huidige naam verwijst naar Sint-Maarten, de beschermheilige van Utrecht."
+                },
+                "7": {
+                    "titel": "De Vismarkt",
+                    "tekst": "De Vismarkt is de oudste markt van Utrecht. Al eeuwenlang wordt op het gedeelte van de Oudegracht tussen de Stadhuisbrug en de Maartensbrug vis verhandeld.\n\nDit deel van de gracht ontleent zijn naam dan ook aan de markt."
+                },
+                "8": {
+                    "titel": "De Kalisbrug",
+                    "tekst": "De Kalisbrug, ook wel Visbrug genoemd, vormde een belangrijk onderdeel van de Vismarkt en diende als visafslag. Wanneer er voldoende vis was aangevoerd, kondigde de stadsomroeper de verkoop aan.\n\nDe vis werd vers gehouden in viskaren die in de gracht hingen en verkocht vanaf visbanken op de brug. De traditionele vismarkt verdween aan het begin van de 20e eeuw, maar in de winkels aan de Vismarkt bleven nog lange tijd visverkopers actief. De laatste traditionele viswinkel sloot in 1970."
+                },
+                "9": {
+                    "titel": "De Stadhuisbrug en het stadhuis",
+                    "tekst": "De Stadhuisbrug dankt haar naam aan het Utrechtse stadhuis dat direct aan de brug ligt. Op deze plek zetelde het stadsbestuur al vanaf de 14e eeuw.\n\nDe brug ontstond in de 16e eeuw, toen twee bestaande bruggen, de Broodbrug en de Huidenbrug, met elkaar werden verbonden en overkluisd. Het plein dat hierdoor ontstond, werd gebruikt voor openbare afkondigingen van besluiten van het stadsbestuur en kreeg later de naam Stadhuisbrug."
+                }
+            },
+            "texts": {
+                "app_titel": "De Oudegracht",
+                "intro_titel": "Vaar mee over de Oudegracht",
+                "intro_tekst": "Vaar mee van de Gaardbrug naar het stadhuis, in een film uit 1929.\n\nGebruik de pijlen of sleep over het beeld om door de film te gaan. Tik op de gouden knop om oude foto’s en het verhaal van die plek te bekijken.",
+                "knop_start": "Start",
+                "knop_sluiten": "Sluiten",
+                "knop_vorige": "Vorige stop",
+                "knop_volgende": "Volgende stop",
+                "knop_afspelen": "Afspelen",
+                "knop_pauze": "Pauze",
+                "knop_geluid_aan": "Geluid aan",
+                "knop_geluid_uit": "Geluid uit",
+                "knop_ondertitels": "Ondertitels",
+                "knop_colofon": "Info",
+                "knop_hulp": "Hoe werkt dit?",
+                "knop_meer": "Tik voor meer",
+                "knop_luister": "Luister",
+                "knop_nog_hier": "Ik ben er nog",
+                "label_hoofdstuk": "Nu:",
+                "label_kaart": "Kaart van de route",
+                "label_tijdlijn": "Tijdlijn van de film",
+                "sleep_hint": "Sleep over het beeld om door de film te gaan",
+                "reset_melding": "Niemand aan het scherm? Over 10 seconden begint de film opnieuw.",
+                "colofon_titel": "Over deze applicatie",
+                "colofon_tekst": "Het Utrechts Archief bewaart en beheert archieven en collecties over de geschiedenis van Utrecht en omgeving, en maakt die toegankelijk voor iedereen.\n\nFilm: fragment uit ‘Utrecht, zooals u het niet kent’ (Polygoon, 1929). Foto’s, schilderijen en ansichtkaarten: collectie Het Utrechts Archief.\n\nDeze interactieve applicatie over de Oudegracht is gemaakt voor de expositie van Het Utrechts Archief.\n\nOntwerp en ontwikkeling: Bilal Darwish, Grafisch Lyceum Utrecht (2026).",
+                "fout_video": "De film kan nu niet worden afgespeeld. Je kunt de stops wel bekijken met de pijlen.",
+                "label_afbeelding": "Afbeelding {n} van {totaal}",
+                "label_bron": "Beeld: Het Utrechts Archief"
+            },
+            "alts": {
+                "hua-1-1.jpg": "Uitzicht vanaf de Gaardbrug over de Oudegracht, met fietsen en bloembakken op de brugleuning.",
+                "hua-1-2.jpg": "Doorkijk onder een brugboog naar de verlichte Oudegracht in de avond.",
+                "hua-1a.jpg": "Zwart-witfoto van een werf met een trap en de deuren van werfkelders onder de straat.",
+                "hua-1b.jpg": "Hoekpand met Café De Postillon bij de Gaardbrug.",
+                "hua-1c1.jpg": "Smalle Oudegracht met hoge grachtenpanden die in het water weerspiegelen.",
+                "hua-1c2.jpg": "Ingekleurde ansichtkaart: Utrecht, Oudegracht met Maartensbrug.",
+                "hua-1c3.jpg": "Werfmuur met ingangen van werfkelders vlak boven het water.",
+                "hua-1c4.jpg": "De Oudegracht met een brug op de achtergrond en auto's op de straat langs het water.",
+                "hua-1c5.jpg": "Oude kleurenfoto van de Oudegracht met werven, een brug en oude auto's langs de gracht.",
+                "hua-2-1.jpg": "De Maartensbrug met twee bogen, weerspiegeld in het stille water.",
+                "hua-2-2.jpg": "De bogen van de Maartensbrug van dichtbij, met fietsen op de brug.",
+                "hua-2-3.jpg": "Zwart-witfoto van een man op een volgeladen schuit onder de boog van de Maartensbrug.",
+                "hua-2-4.jpg": "De Oudegracht bij de Maartensbrug in de schemering, met verlichte gevels.",
+                "hua-2-5.jpg": "Een rondvaartboot vaart onder de brug door, met rode bloemen op de voorgrond.",
+                "hua-2a.jpg": "Zwart-witfoto van steigers bij werkzaamheden aan een werf en brug aan de Vismarkt.",
+                "hua-3-1.jpg": "Schilderij van de Vismarkt met de Kalisbrug en het overdekte afslaghuisje op de brug.",
+                "hua-3-2.jpg": "Terrassen vol mensen op de Vismarkt.",
+                "hua-3-4.jpg": "Rondvaartboot bij de Kalisbrug, met terrassen op de werf.",
+                "hua-5-1.jpg": "Zwart-witfoto van de boog van de Stadhuisbrug en de werf eronder.",
+                "hua-5-2.jpg": "Werf met bomen in herfstkleuren bij de Stadhuisbrug.",
+                "hua-5-3.jpg": "Terrassen op de werf onder het stadhuis, met een boom in herfstkleuren.",
+                "hua-5-4.jpg": "Het witte stadhuis aan de Stadhuisbrug, met bootjes en terrassen op de werf."
+            }
+        },
+        "en": {
+            "stops": {
+                "1": {
+                    "titel": "A trip along the Oudegracht",
+                    "tekst": "Between the Gaardbrug and the Bezembrug lies a special stretch of Utrecht’s Oudegracht. Here you will find historic bridges, old merchants’ houses, wharf cellars and traces of medieval trade. Several places are highlighted during the boat trip.\n\nThe footage comes from the 1929 film ‘Utrecht, zooals u het niet kent’ (Utrecht as you don’t know it)."
+                },
+                "2": {
+                    "titel": "The Gaardbrug",
+                    "tekst": "The Gaardbrug is one of the bridges over Utrecht’s Oudegracht. It takes its name from the former bishop’s garden, which was also called the ‘gaard’.\n\nFrom the bridge you can see the Oudegracht and the Dom Tower, which makes it a popular spot for taking photos."
+                },
+                "3": {
+                    "titel": "The medieval wharves and wharf cellars",
+                    "tekst": "Along the canal you can see the unusual combination of a raised street and a lower wharf by the water.\n\nMerchants used the wharf cellars to store goods and to unload them straight from the ships. This is how the Oudegracht grew into an important trade route through the city."
+                },
+                "4": {
+                    "titel": "Café De Postillon",
+                    "tekst": "Near the Gaardbrug, at Oudegracht 148, stands the corner building of Café De Postillon."
+                },
+                "5": {
+                    "titel": "Lijnmarkt and Lichte Gaard",
+                    "tekst": "After the Gaardbrug you pass the Lijnmarkt and the Lichte Gaard.\n\nThe old photos and postcards show what the houses, wharves and wharf cellars along this stretch of the canal used to look like."
+                },
+                "6": {
+                    "titel": "The Maartensbrug",
+                    "tekst": "The Maartensbrug is the oldest bridge over Utrecht’s Oudegracht. It was originally called the Borchbrug, because it led to the bishop’s castle where Domplein is today.\n\nThe first stone bridge was built in 1404 and widened in 1906 to make room for growing traffic and the horse-drawn tram. Its current name refers to Saint Martin, the patron saint of Utrecht."
+                },
+                "7": {
+                    "titel": "The Vismarkt",
+                    "tekst": "The Vismarkt (Fish Market) is the oldest market in Utrecht. For centuries, fish has been traded on the stretch of the Oudegracht between the Stadhuisbrug and the Maartensbrug.\n\nThat is why this part of the canal is named after the market."
+                },
+                "8": {
+                    "titel": "The Kalisbrug",
+                    "tekst": "The Kalisbrug, also called the Visbrug (Fish Bridge), was an important part of the Vismarkt and served as the fish auction. Once enough fish had been brought in, the town crier announced the sale.\n\nThe fish was kept fresh in fish cages hanging in the canal and sold from fish stalls on the bridge. The traditional fish market disappeared in the early 20th century, but fishmongers remained active in the shops on the Vismarkt for a long time. The last traditional fish shop closed in 1970."
+                },
+                "9": {
+                    "titel": "The Stadhuisbrug and the city hall",
+                    "tekst": "The Stadhuisbrug owes its name to Utrecht’s city hall, which stands right next to the bridge. The city council has been based here since the 14th century.\n\nThe bridge was created in the 16th century, when two existing bridges, the Broodbrug and the Huidenbrug, were joined together and vaulted over. The square this created was used for public announcements of the city council’s decisions and later became known as the Stadhuisbrug."
+                }
+            },
+            "texts": {
+                "app_titel": "The Oudegracht",
+                "intro_titel": "Sail along the Oudegracht",
+                "intro_tekst": "Sail from the Gaardbrug to the city hall, in a film from 1929.\n\nUse the arrows or drag across the picture to move through the film. Tap the gold button to see old photos and the story of that place.",
+                "knop_start": "Start",
+                "knop_sluiten": "Close",
+                "knop_vorige": "Previous stop",
+                "knop_volgende": "Next stop",
+                "knop_afspelen": "Play",
+                "knop_pauze": "Pause",
+                "knop_geluid_aan": "Sound on",
+                "knop_geluid_uit": "Sound off",
+                "knop_ondertitels": "Subtitles",
+                "knop_colofon": "Info",
+                "knop_hulp": "How does this work?",
+                "knop_meer": "Tap for more",
+                "knop_luister": "Listen",
+                "knop_nog_hier": "I'm still here",
+                "label_hoofdstuk": "Now:",
+                "label_kaart": "Map of the route",
+                "label_tijdlijn": "Film timeline",
+                "sleep_hint": "Drag across the picture to move through the film",
+                "reset_melding": "Nobody here? The film will restart in 10 seconds.",
+                "colofon_titel": "About this application",
+                "colofon_tekst": "Het Utrechts Archief (Utrecht Archives) preserves and manages archives and collections about the history of Utrecht and its surroundings, and makes them accessible to everyone.\n\nFilm: fragment from ‘Utrecht, zooals u het niet kent’ (Polygoon, 1929). Photos, paintings and postcards: collection of Het Utrechts Archief.\n\nThis interactive application about the Oudegracht was made for the exhibition at Het Utrechts Archief.\n\nDesign and development: Bilal Darwish, Grafisch Lyceum Utrecht (2026).",
+                "fout_video": "The film cannot be played right now. You can still view the stops with the arrows.",
+                "label_afbeelding": "Image {n} of {totaal}",
+                "label_bron": "Image: Het Utrechts Archief"
+            },
+            "alts": {
+                "hua-1-1.jpg": "View from the Gaardbrug along the Oudegracht, with bicycles and flower boxes on the bridge railing.",
+                "hua-1-2.jpg": "View through a bridge arch towards the illuminated Oudegracht in the evening.",
+                "hua-1a.jpg": "Black-and-white photo of a wharf with steps and the doors of wharf cellars beneath the street.",
+                "hua-1b.jpg": "Corner building with Café De Postillon near the Gaardbrug.",
+                "hua-1c1.jpg": "Narrow stretch of the Oudegracht with tall canal houses reflected in the water.",
+                "hua-1c2.jpg": "Hand-coloured postcard: Utrecht, Oudegracht with the Maartensbrug.",
+                "hua-1c3.jpg": "Wharf wall with entrances to wharf cellars just above the water.",
+                "hua-1c4.jpg": "The Oudegracht with a bridge in the background and cars on the street along the water.",
+                "hua-1c5.jpg": "Old colour photo of the Oudegracht with wharves, a bridge and vintage cars along the canal.",
+                "hua-2-1.jpg": "The Maartensbrug with its two arches, reflected in the still water.",
+                "hua-2-2.jpg": "Close-up of the arches of the Maartensbrug, with bicycles on the bridge.",
+                "hua-2-3.jpg": "Black-and-white photo of a man on a loaded barge under the arch of the Maartensbrug.",
+                "hua-2-4.jpg": "The Oudegracht near the Maartensbrug at dusk, with lit-up facades.",
+                "hua-2-5.jpg": "A canal tour boat passes under the bridge, with red flowers in the foreground.",
+                "hua-2a.jpg": "Black-and-white photo of scaffolding during work on a wharf and bridge at the Vismarkt.",
+                "hua-3-1.jpg": "Painting of the Vismarkt with the Kalisbrug and the covered auction stall on the bridge.",
+                "hua-3-2.jpg": "Busy terraces on the Vismarkt.",
+                "hua-3-4.jpg": "Canal tour boat near the Kalisbrug, with terraces on the wharf.",
+                "hua-5-1.jpg": "Black-and-white photo of the arch of the Stadhuisbrug and the wharf beneath it.",
+                "hua-5-2.jpg": "Wharf with trees in autumn colours near the Stadhuisbrug.",
+                "hua-5-3.jpg": "Terraces on the wharf below the city hall, with a tree in autumn colours.",
+                "hua-5-4.jpg": "The white city hall at the Stadhuisbrug, with boats and terraces on the wharf."
+            }
+        }
+    }
+}
