@@ -99,7 +99,8 @@ return [
 
     'stops' => [
         [
-            'tijd' => 4, 'x' => 54, 'y' => 96,
+            'tijd' => 4, 'x' => 66.4, 'y' => 96.7,
+            'kort' => ['nl' => 'Start', 'en' => 'Start'],   // naam op de kaart (max. 15 tekens)
             'afbeeldingen' => [],
             'nl' => ['titel' => 'Een vaart over de Oudegracht',
                 'tekst' => "Tussen de Gaardbrug en de Bezembrug ligt een bijzonder stuk van de Utrechtse Oudegracht. Je vindt er historische bruggen, oude handelshuizen, werfkelders en sporen van het middeleeuwse handelsleven. Een aantal plekken worden tijdens het boottochtje uitgelicht.\n\nDe beelden komen uit de film ‘Utrecht, zooals u het niet kent’ uit 1929."],
@@ -107,7 +108,8 @@ return [
                 'tekst' => "Between the Gaardbrug and the Bezembrug lies a special stretch of Utrecht’s Oudegracht. Here you will find historic bridges, old merchants’ houses, wharf cellars and traces of medieval trade. Several places are highlighted during the boat trip.\n\nThe footage comes from the 1929 film ‘Utrecht, zooals u het niet kent’ (Utrecht as you don’t know it)."],
         ],
         [
-            'tijd' => 12, 'x' => 53, 'y' => 88,
+            'tijd' => 12, 'x' => 65.1, 'y' => 87.9,
+            'kort' => ['nl' => 'Gaardbrug', 'en' => 'Gaardbrug'],   // naam op de kaart (max. 15 tekens)
             'afbeeldingen' => ['hua-1-1.jpg', 'hua-1-2.jpg'],
             'nl' => ['titel' => 'De Gaardbrug',
                 'tekst' => "De Gaardbrug is een van de bruggen over de Utrechtse Oudegracht en ontleent haar naam aan de vroegere bisschoppelijke tuin, die ook wel de ‘gaard’ werd genoemd.\n\nVanaf de brug is er zicht op de Oudegracht en de Domtoren, dit maakt het een populaire plek om foto’s te maken."],
@@ -115,7 +117,8 @@ return [
                 'tekst' => "The Gaardbrug is one of the bridges over Utrecht’s Oudegracht. It takes its name from the former bishop’s garden, which was also called the ‘gaard’.\n\nFrom the bridge you can see the Oudegracht and the Dom Tower, which makes it a popular spot for taking photos."],
         ],
         [
-            'tijd' => 28, 'x' => 52, 'y' => 82,
+            'tijd' => 28, 'x' => 64.3, 'y' => 84.4,
+            'kort' => ['nl' => 'Werfkelders', 'en' => 'Wharf cellars'],   // naam op de kaart (max. 15 tekens)
             'afbeeldingen' => ['hua-1a.jpg'],
             'nl' => ['titel' => 'De middeleeuwse werven en werfkelders',
                 'tekst' => "Langs de gracht zie je de bijzondere combinatie van een hoger gelegen straat en een lager gelegen werf aan het water.\n\nHandelaren gebruikten de werfkelders om goederen op te slaan en rechtstreeks vanaf schepen aan te voeren. Zo groeide de Oudegracht uit tot een belangrijke handelsroute door de stad."],
@@ -123,7 +126,8 @@ return [
                 'tekst' => "Along the canal you can see the unusual combination of a raised street and a lower wharf by the water.\n\nMerchants used the wharf cellars to store goods and to unload them straight from the ships. This is how the Oudegracht grew into an important trade route through the city."],
         ],
         [
-            'tijd' => 42, 'x' => 51, 'y' => 76,
+            'tijd' => 42, 'x' => 63.3, 'y' => 81.1,
+            'kort' => ['nl' => 'De Postillon', 'en' => 'De Postillon'],   // naam op de kaart (max. 15 tekens)
             'afbeeldingen' => ['hua-1b.jpg'],
             'eigen_tekst' => true,
             'nl' => ['titel' => 'Café De Postillon',
@@ -132,7 +136,8 @@ return [
                 'tekst' => "Near the Gaardbrug, at Oudegracht 148, stands the corner building of Café De Postillon."],
         ],
         [
-            'tijd' => 62, 'x' => 49, 'y' => 64,
+            'tijd' => 62, 'x' => 57.3, 'y' => 64.5,
+            'kort' => ['nl' => 'Lijnmarkt', 'en' => 'Lijnmarkt'],   // naam op de kaart (max. 15 tekens)
             'afbeeldingen' => ['hua-1c2.jpg', 'hua-1c5.jpg', 'hua-1c3.jpg'],
             'eigen_tekst' => true,
             'nl' => ['titel' => 'Lijnmarkt en Lichte Gaard',
@@ -141,7 +146,8 @@ return [
                 'tekst' => "After the Gaardbrug you pass the Lijnmarkt and the Lichte Gaard.\n\nThe old photos and postcards show what the houses, wharves and wharf cellars along this stretch of the canal used to look like."],
         ],
         [
-            'tijd' => 78, 'x' => 47, 'y' => 50,
+            'tijd' => 78, 'x' => 48.2, 'y' => 45.9,
+            'kort' => ['nl' => 'Maartensbrug', 'en' => 'Maartensbrug'],   // naam op de kaart (max. 15 tekens)
             'afbeeldingen' => ['hua-2-3.jpg', 'hua-2-1.jpg', 'hua-2-2.jpg'],
             'nl' => ['titel' => 'De Maartensbrug',
                 'tekst' => "De Maartensbrug is de oudste brug over de Utrechtse Oudegracht. De brug werd oorspronkelijk de Borchbrug genoemd, omdat hij toegang gaf tot de bisschoppelijke burcht op de plek van het huidige Domplein.\n\nDe eerste stenen brug werd in 1404 gebouwd en in 1906 verbreed om ruimte te maken voor het toenemende verkeer en de paardentram. De huidige naam verwijst naar Sint-Maarten, de beschermheilige van Utrecht."],
@@ -149,7 +155,8 @@ return [
                 'tekst' => "The Maartensbrug is the oldest bridge over Utrecht’s Oudegracht. It was originally called the Borchbrug, because it led to the bishop’s castle where Domplein is today.\n\nThe first stone bridge was built in 1404 and widened in 1906 to make room for growing traffic and the horse-drawn tram. Its current name refers to Saint Martin, the patron saint of Utrecht."],
         ],
         [
-            'tijd' => 106, 'x' => 45, 'y' => 37,
+            'tijd' => 106, 'x' => 41.7, 'y' => 35.5,
+            'kort' => ['nl' => 'Vismarkt', 'en' => 'Fish market'],   // naam op de kaart (max. 15 tekens)
             'afbeeldingen' => ['hua-2a.jpg'],
             'nl' => ['titel' => 'De Vismarkt',
                 'tekst' => "De Vismarkt is de oudste markt van Utrecht. Al eeuwenlang wordt op het gedeelte van de Oudegracht tussen de Stadhuisbrug en de Maartensbrug vis verhandeld.\n\nDit deel van de gracht ontleent zijn naam dan ook aan de markt."],
@@ -157,7 +164,8 @@ return [
                 'tekst' => "The Vismarkt (Fish Market) is the oldest market in Utrecht. For centuries, fish has been traded on the stretch of the Oudegracht between the Stadhuisbrug and the Maartensbrug.\n\nThat is why this part of the canal is named after the market."],
         ],
         [
-            'tijd' => 113, 'x' => 44, 'y' => 28,
+            'tijd' => 113, 'x' => 38.0, 'y' => 25.8,
+            'kort' => ['nl' => 'Kalisbrug', 'en' => 'Kalisbrug'],   // naam op de kaart (max. 15 tekens)
             'afbeeldingen' => ['hua-3-1.jpg', 'hua-3-4.jpg', 'hua-3-2.jpg'],
             'nl' => ['titel' => 'De Kalisbrug',
                 'tekst' => "De Kalisbrug, ook wel Visbrug genoemd, vormde een belangrijk onderdeel van de Vismarkt en diende als visafslag. Wanneer er voldoende vis was aangevoerd, kondigde de stadsomroeper de verkoop aan.\n\nDe vis werd vers gehouden in viskaren die in de gracht hingen en verkocht vanaf visbanken op de brug. De traditionele vismarkt verdween aan het begin van de 20e eeuw, maar in de winkels aan de Vismarkt bleven nog lange tijd visverkopers actief. De laatste traditionele viswinkel sloot in 1970."],
@@ -165,7 +173,8 @@ return [
                 'tekst' => "The Kalisbrug, also called the Visbrug (Fish Bridge), was an important part of the Vismarkt and served as the fish auction. Once enough fish had been brought in, the town crier announced the sale.\n\nThe fish was kept fresh in fish cages hanging in the canal and sold from fish stalls on the bridge. The traditional fish market disappeared in the early 20th century, but fishmongers remained active in the shops on the Vismarkt for a long time. The last traditional fish shop closed in 1970."],
         ],
         [
-            'tijd' => 135, 'x' => 45, 'y' => 12,
+            'tijd' => 135, 'x' => 31.8, 'y' => 10.2,
+            'kort' => ['nl' => 'Stadhuisbrug', 'en' => 'Stadhuisbrug'],   // naam op de kaart (max. 15 tekens)
             'afbeeldingen' => ['hua-5-4.jpg', 'hua-5-1.jpg', 'hua-5-3.jpg'],
             'nl' => ['titel' => 'De Stadhuisbrug en het stadhuis',
                 'tekst' => "De Stadhuisbrug dankt haar naam aan het Utrechtse stadhuis dat direct aan de brug ligt. Op deze plek zetelde het stadsbestuur al vanaf de 14e eeuw.\n\nDe brug ontstond in de 16e eeuw, toen twee bestaande bruggen, de Broodbrug en de Huidenbrug, met elkaar werden verbonden en overkluisd. Het plein dat hierdoor ontstond, werd gebruikt voor openbare afkondigingen van besluiten van het stadsbestuur en kreeg later de naam Stadhuisbrug."],

@@ -77,6 +77,7 @@ CREATE TABLE IF NOT EXISTS stop_vertalingen (
     stop_id    INT UNSIGNED NOT NULL,
     taal_id    INT UNSIGNED NOT NULL,
     titel      VARCHAR(120) NOT NULL,
+    korte_titel VARCHAR(15) NOT NULL DEFAULT '' COMMENT 'Naam op de kaart, max. 15 tekens',
     tekst      TEXT NOT NULL,
     UNIQUE KEY uq_stop_taal (stop_id, taal_id),
     CONSTRAINT fk_sv_stop FOREIGN KEY (stop_id) REFERENCES stops(id) ON DELETE CASCADE,

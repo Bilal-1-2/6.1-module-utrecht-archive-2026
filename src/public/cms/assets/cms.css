@@ -10,9 +10,9 @@
   --muted: #55526b;          /* 7,4:1 op wit */
   --rood: #b3261e;           /* donkerder dan huisstijlrood voor tekstcontrast */
   --groen: #1e6b3a;
-  --radius: 4px;
+  --radius: 0;   /* huisstijl: rechte vlakken */
   --focus: 3px solid var(--goud);
-  font-family: "Akzidenz-Grotesk Pro", "Akzidenz Grotesk", Arial, Helvetica, sans-serif;
+  font-family: "Akzidenz-Grotesk Pro", "Berthold Akzidenz Grotesk", "Akzidenz Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; color: var(--tekst); background: var(--greige); font-size: 1rem; line-height: 1.5; }
@@ -137,7 +137,7 @@ textarea { resize: vertical; }
 /* Video en kaart */
 .preview-video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; margin-bottom: .75rem; }
 .placeholder { aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; padding: 1rem; background: repeating-linear-gradient(-45deg, #ebe9f5 0 12px, #f6f5fa 12px 24px); color: var(--muted); border: 1px dashed var(--lijn); }
-.map-picker { width: 100%; max-width: 22rem; aspect-ratio: 1; display: block; margin: .5rem 0 1rem; background: #e9e4d6; border: 2px solid var(--paars); cursor: crosshair; touch-action: none; }
+.map-picker { width: 100%; max-width: 24rem; aspect-ratio: 3 / 4; display: block; margin: .5rem 0 1rem; background: #e9e4d6 url("../../assets/img/kaart-oudegracht.png") center / 100% 100% no-repeat; border: 2px solid var(--paars); cursor: crosshair; touch-action: none; }
 
 /* Login */
 .cms--bare { display: grid; place-items: center; min-height: 100vh; padding: 1rem; background: var(--paars); }
@@ -159,3 +159,29 @@ textarea { resize: vertical; }
 .gallery-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin: 1rem 0; }
 .gallery-slot { background: #faf9f6; border: 1px dashed var(--lijn); padding: .6rem; border-radius: var(--radius); }
 .gallery-slot__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #ddd; }
+
+/* ---------- Huisstijl Het Utrechts Archief (manual 2008) ---------- */
+:root { --beige: #cfc296; --beige-licht: #ece6d2; --lila: #a4a3b2; --warmgrijs: #9e958d; }
+body { background: var(--beige-licht); }
+.brand__logo { display: block; width: 9.5em; font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; line-height: 1.2; font-size: 1rem; }
+.wm { display: block; overflow: hidden; white-space: nowrap; }
+.wm--sl::after { content: " / / / / / / / / / / / / / / / / / / /"; font-weight: 400; letter-spacing: .02em; }
+.wm--rule::before { content: "/ / / / / / / / / / / / / / / / / / / / /"; font-weight: 400; letter-spacing: .02em; }
+.brand__app { font-style: italic; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; margin-top: .9rem; }
+.sidebar::before { content: ""; display: block; height: .5rem; margin: -1.5rem -1rem 0;
+  background: linear-gradient(90deg, var(--paars) 0 25%, var(--goud) 25% 50%, var(--lila) 50% 75%, var(--beige) 75% 100%); }
+.menu a { text-transform: uppercase; letter-spacing: .06em; font-size: .92rem; font-style: italic; font-weight: 700; }
+h2 { display: flex; gap: .5em; overflow: hidden; white-space: nowrap; font-style: italic; text-transform: uppercase; letter-spacing: .08em; font-size: 1.1rem; }
+h2::after { content: "/ / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / /"; font-weight: 400; color: var(--goud-donker); }
+.btn { text-transform: uppercase; letter-spacing: .05em; font-size: .9rem; }
+.stats a { border-top: 0; position: relative; }
+.stats li:nth-child(4n+1) a { border-left: 10px solid var(--paars); }
+.stats li:nth-child(4n+2) a { border-left: 10px solid var(--goud); }
+.stats li:nth-child(4n+3) a { border-left: 10px solid var(--lila); }
+.stats li:nth-child(4n+4) a { border-left: 10px solid var(--beige); }
+.table thead th { font-style: italic; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+.auth { border-top: 0; }
+.auth::before { content: ""; display: block; height: .55rem; margin: -2rem -2rem 1.5rem;
+  background: linear-gradient(90deg, var(--paars) 0 25%, var(--goud) 25% 50%, var(--lila) 50% 75%, var(--beige) 75% 100%); }
+.auth__brand { font-style: italic; text-transform: uppercase; letter-spacing: .12em; }
+.tabs a { text-transform: uppercase; letter-spacing: .06em; font-style: italic; }

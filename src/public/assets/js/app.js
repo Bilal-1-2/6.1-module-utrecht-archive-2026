@@ -8,7 +8,7 @@
  * F8  taalkeuze                F9  geluid (standaard uit)
  * F10 ondertitels
  */
-import { DemoFilm } from './demo-film.js';
+import { DemoFilm } from './demo-film.js?v=2026-12-01b';
 
 const CONFIG = {
   api: 'api/content.php',
@@ -29,11 +29,10 @@ const el = {
   hotspot: $('#hotspot'), hotspotTitle: $('#hotspot-title'),
   prev: $('#btn-prev'), next: $('#btn-next'),
   langs: [$('#langs'), $('#intro-langs')],
-  subs: $('#btn-subs'), sound: $('#btn-sound'), soundLabel: $('#sound-label'), colofon: $('#btn-colofon'),
   play: $('#btn-play'), playLabel: $('#play-label'),
-  track: $('#track'), fill: $('#track-fill'), thumb: $('#track-thumb'), marks: $('#marks'),
-  now: $('#time-now'), total: $('#time-total'),
-  minimap: $('#minimap'), chapter: $('#chapter-name'), help: $('#btn-help'),
+  fullscreen: $('#btn-fullscreen'), colofon: $('#btn-colofon'),
+
+  minimap: $('#minimap'), chapter: $('#chapter-name'),
   resetWarning: $('#reset-warning'), stillHere: $('#btn-still-here'),
   dlgIntro: $('#dlg-intro'), start: $('#btn-start'),
   hotspotThumb: $('#hotspot-thumb'),
@@ -123,10 +122,9 @@ function blip(kind = 'open') {
   } catch { /* geen audio beschikbaar: geen probleem */ }
 }
 
+/** De film heeft geen geluid van betekenis: geluid staat altijd uit (geen geluidsknop). */
 function setSound(on) {
   state.soundOn = on;
-  el.sound.setAttribute('aria-pressed', String(on));
-  el.soundLabel.textContent = on ? T('knop_geluid_aan', 'Geluid aan') : T('knop_geluid_uit', 'Geluid uit');
   if (!state.isDemo) el.video.muted = !on;
   if (!on) el.audio.pause();
   if (on) blip('tick');
@@ -186,9 +184,10 @@ async function loadLanguage(lang, { keepTime = true } = {}) {
   if (firstLoad || videoChanged) setupPlayer(content.video);
   applyTexts();
   renderLangButtons();
-  renderMarks();
-  renderMinimap();
-  updateSubtitles();
+
+  renderMap();
+  renderMosaic();
+  
   state.currentStop = -1;
   state.hotspotStop = -1;
   if (keepTime && state.player) state.player.currentTime = t;
@@ -204,7 +203,6 @@ function applyTexts() {
     const v = T(n.dataset.label);
     if (v) n.setAttribute('aria-label', v);
   });
-  el.soundLabel.textContent = state.soundOn ? T('knop_geluid_aan', 'Geluid aan') : T('knop_geluid_uit', 'Geluid uit');
   updatePlayButton();
 }
 
@@ -249,7 +247,7 @@ function setupPlayer(video) {
     if (video.poster) el.video.poster = video.poster;
     (video.ondertitels || []).forEach((s) => {
       const tr = document.createElement('track');
-      tr.kind = 'subtitles';
+
       tr.srclang = s.lang;
       tr.label = s.label;
       tr.src = s.src;
@@ -260,16 +258,13 @@ function setupPlayer(video) {
     state.player = el.video;
     el.video.addEventListener('error', onVideoError, { once: true });
     el.video.addEventListener('loadedmetadata', () => {
-      updateSubtitles();
-      renderMarks();
+ 
+
     }, { once: true });
   } else {
     state.player = new DemoFilm(el.film, video?.duur || 240);
   }
   state.player.addEventListener('ended', onEnded);
-  el.subs.hidden = !(useVideo && video.ondertitels?.length);
-  el.total.textContent = fmt(duration());
-  el.track.setAttribute('aria-valuemax', String(Math.round(duration())));
 }
 
 function onVideoError() {
@@ -277,7 +272,7 @@ function onVideoError() {
   el.videoError.hidden = false;
   el.videoError.textContent = T('fout_video', 'De film kan nu niet worden afgespeeld.');
   setupPlayer({ ...state.content.video, src: null });
-  renderMarks();
+
   safePlay();
 }
 
@@ -312,15 +307,7 @@ function seek(t) {
   update(true);
 }
 
-function updateSubtitles() {
-  if (state.isDemo) return;
-  const tracks = [...el.video.textTracks];
-  // Alleen ondertitels in de gekozen taal; geen andere taal als terugval.
-  const match = tracks.find((tr) => tr.language === state.lang);
-  tracks.forEach((tr) => { tr.mode = state.subsOn && tr === match ? 'showing' : 'disabled'; });
-  el.subs.hidden = !match;
-  el.subs.setAttribute('aria-pressed', String(state.subsOn));
-}
+
 
 // ---------------------------------------------------------------- stops (F5)
 
@@ -367,6 +354,32 @@ function openStop(index) {
   blip('open');
 }
 
+/**
+ * Mozaïek van vierkante kleurvlakjes en archiefbeelden (huisstijlelement uit de manual),
+ * bovenaan de start-pop-up. Beelden komen uit de stops, dus uit het CMS.
+ */
+function renderMosaic() {
+  const box = document.getElementById('intro-mosaic');
+  if (!box) return;
+  const imgs = [...new Set(stops().flatMap((s) => (s.afbeeldingen || []).map((a) => a.src)))];
+  // Vast patroon (2 rijen van 8): b = beeld, anders een kleurvlakje
+  const pattern = ['b', 'paars', 'b', 'beige', 'goud', 'b', 'lila', 'b',
+    'goud-tint', 'b', 'leisteen', 'b', 'wit', 'b', 'paars', 'warmgrijs'];
+  let n = 0;
+  box.replaceChildren(...pattern.map((p) => {
+    if (p === 'b' && imgs.length) {
+      const img = document.createElement('img');
+      img.src = imgs[n++ % imgs.length];
+      img.alt = '';
+      img.loading = 'lazy';
+      return img;
+    }
+    const tile = document.createElement('span');
+    tile.className = `t-${p === 'b' ? 'beige' : p}`;
+    return tile;
+  }));
+}
+
 /** Archiefbeelden bij een stop: groot beeld + miniatuurknoppen (geen swipe nodig). */
 function renderGallery(images) {
   el.stopMedia.hidden = images.length === 0;
@@ -401,62 +414,6 @@ function renderGallery(images) {
   });
   show(0);
 }
-
-// ---------------------------------------------------------------- tijdlijn en markeringen
-
-function renderMarks() {
-  el.marks.replaceChildren();
-  const d = duration();
-  stops().forEach((s, i) => {
-    const li = document.createElement('li');
-    li.style.left = `${(s.tijd / d) * 100}%`;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'mark';
-    b.textContent = String(i + 1);
-    b.setAttribute('aria-label', `${i + 1}. ${s.titel} (${fmt(s.tijd)})`);
-    b.addEventListener('click', () => { seek(s.tijd); blip('tick'); });
-    li.append(b);
-    el.marks.append(li);
-  });
-  el.total.textContent = fmt(d);
-  el.track.setAttribute('aria-valuemax', String(Math.round(d)));
-}
-
-function timeFromTrack(clientX) {
-  const r = el.track.getBoundingClientRect();
-  return Math.min(1, Math.max(0, (clientX - r.left) / r.width)) * duration();
-}
-
-el.track.addEventListener('pointerdown', (ev) => {
-  el.track.setPointerCapture(ev.pointerId);
-  state.dragging = { type: 'track', wasPlaying: isPlaying() };
-  state.player.pause();
-  seek(timeFromTrack(ev.clientX));
-});
-el.track.addEventListener('pointermove', (ev) => {
-  if (state.dragging?.type === 'track') seek(timeFromTrack(ev.clientX));
-});
-const endTrackDrag = () => {
-  if (state.dragging?.type !== 'track') return;
-  if (state.dragging.wasPlaying) safePlay();
-  state.dragging = null;
-  updatePlayButton();
-};
-el.track.addEventListener('pointerup', endTrackDrag);
-el.track.addEventListener('pointercancel', endTrackDrag);
-el.track.addEventListener('keydown', (ev) => {
-  const t = time();
-  const map = {
-    ArrowRight: t + CONFIG.seekStep, ArrowUp: t + CONFIG.seekStep,
-    ArrowLeft: t - CONFIG.seekStep, ArrowDown: t - CONFIG.seekStep,
-    PageUp: t + 30, PageDown: t - 30, Home: 0, End: duration(),
-  };
-  if (ev.key in map) {
-    ev.preventDefault();
-    seek(map[ev.key]);
-  }
-});
 
 // ---------------------------------------------------------------- slepen over het beeld
 
@@ -495,65 +452,59 @@ el.scrub.addEventListener('pointerup', endScrub);
 el.scrub.addEventListener('pointercancel', endScrub);
 
 // ---------------------------------------------------------------- mini-map (F6)
+// Echte kaart (OpenStreetMap) met de stops als punten. kaart_x/kaart_y uit het CMS zijn percentages van de kaart.
+// Komt de boot bij een stop, dan verschijnt de korte naam (max. 15 tekens) naast dat punt.
+// Kaartpunten zijn tikbaar; de pijlknoppen (vorige/volgende stop) zijn het alternatief voor toetsenbord en screenreader.
 
-const SVG = 'http://www.w3.org/2000/svg';
-const svgEl = (name, attrs = {}) => {
-  const n = document.createElementNS(SVG, name);
-  Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
-  return n;
-};
+const LABEL_VOORAF = 6;   // s vóór een stop waarop de naam al verschijnt ("de boot komt eraan")
 let mapMe = null;
 let mapPts = [];
+let mapLabel = null;
 
-function renderMinimap() {
-  const svg = el.minimap;
-  svg.replaceChildren();
-  svg.setAttribute('role', 'img');
-  const list = stops();
+const kortLabel = (s) => {
+  const k = (s.kort || s.titel || '').trim();
+  return k.length > 15 ? `${k.slice(0, 14).trimEnd()}…` : k;
+};
+
+function renderMap() {
+  const layer = el.minimap;
+  layer.replaceChildren();
+  state.labelStop = null;
   mapPts = [];
 
-  // Decoratieve straten
-  [[8, 30, 92, 34], [6, 62, 94, 58], [20, 5, 28, 95], [80, 4, 72, 96]].forEach(([x1, y1, x2, y2]) => {
-    svg.append(svgEl('line', { x1, y1, x2, y2, class: 'street' }));
-  });
-
-  if (list.length) {
-    const pts = list.map((s) => `${s.x},${s.y}`);
-    // De gracht loopt door tot buiten de kaart, van noord naar zuid
-    const first = list[0];
-    const last = list[list.length - 1];
-    const path = `${first.x},0 ${pts.join(' ')} ${last.x},100`;
-    svg.append(svgEl('polyline', { points: path, class: 'water-edge' }));
-    svg.append(svgEl('polyline', { points: path, class: 'water' }));
-  }
-
-  list.forEach((s, i) => {
-    // Kaartpunten zijn tikbaar; de genummerde knoppen onder de tijdlijn zijn het toegankelijke alternatief.
-    const hit = svgEl('circle', { cx: s.x, cy: s.y, r: 9, class: 'hit' });
-    const pt = svgEl('circle', { cx: s.x, cy: s.y, r: 3.2, class: 'pt' });
-    const go = () => { seek(s.tijd); blip('tick'); };
-    hit.addEventListener('click', go);
-    pt.addEventListener('click', go);
-    svg.append(pt, hit);
+  stops().forEach((s) => {
+    const pt = document.createElement('span');
+    pt.className = 'map-pt';
+    pt.style.left = `${s.x}%`;
+    pt.style.top = `${s.y}%`;
+    pt.addEventListener('click', () => { seek(s.tijd); safePlay(); });
+    layer.append(pt);
     mapPts.push(pt);
   });
 
-  const north = svgEl('text', { x: 92, y: 10, class: 'north', 'text-anchor': 'middle' });
-  north.textContent = 'N';
-  svg.append(north, svgEl('path', { d: 'M92 12 L92 20 M89 15 L92 12 L95 15', stroke: '#010044', 'stroke-width': 1, fill: 'none' }));
-
-  mapMe = svgEl('g', {});
-  mapMe.append(svgEl('circle', { r: 3.5, class: 'me-ring' }), svgEl('circle', { r: 3.5, class: 'me' }));
-  svg.append(mapMe);
+  mapMe = document.createElement('span');
+  mapMe.className = 'map-me';
+  mapLabel = document.createElement('span');
+  mapLabel.className = 'map-label';
+  mapLabel.hidden = true;
+  layer.append(mapMe, mapLabel);
 }
 
-/** Positie op de kaart: geïnterpoleerd tussen de twee stops rond het huidige tijdstip. */
+/** Welke stop krijgt een naam op de kaart: de stop waar de boot bijna is, anders de huidige. */
+function labelStopAt(t) {
+  const list = stops();
+  const next = list.findIndex((s) => s.tijd > t);
+  if (next >= 0 && list[next].tijd - t <= LABEL_VOORAF) return next;
+  return stopIndexAt(t);
+}
+
+/** Positie van de boot op de kaart, geïnterpoleerd tussen de stops (de film vaart van zuid naar noord). */
 function mapPosition(t) {
   const list = stops();
   if (!list.length) return { x: 50, y: 50 };
   if (t <= list[0].tijd) {
     const k = list[0].tijd > 0 ? t / list[0].tijd : 1;
-    return { x: list[0].x, y: list[0].y * k };
+    return { x: list[0].x, y: 100 + (list[0].y - 100) * k };
   }
   for (let i = 0; i < list.length - 1; i++) {
     const a = list[i], b = list[i + 1];
@@ -564,7 +515,7 @@ function mapPosition(t) {
   }
   const last = list[list.length - 1];
   const k = (t - last.tijd) / Math.max(0.001, duration() - last.tijd);
-  return { x: last.x, y: last.y + (100 - last.y) * Math.min(1, k) };
+  return { x: last.x, y: last.y * (1 - Math.min(1, k) * 0.5) };
 }
 
 // ---------------------------------------------------------------- hoofdlus
@@ -572,18 +523,6 @@ function mapPosition(t) {
 function update(force = false) {
   if (!state.player) return;
   const t = time();
-  const d = duration();
-  const pct = Math.min(100, (t / d) * 100);
-
-  el.fill.style.width = `${pct}%`;
-  el.thumb.style.left = `${pct}%`;
-  el.now.textContent = fmt(t);
-  const sec = Math.floor(t);
-  if (force || sec !== state.lastValueNow) {
-    state.lastValueNow = sec;
-    el.track.setAttribute('aria-valuenow', String(sec));
-    el.track.setAttribute('aria-valuetext', `${fmt(t)} / ${fmt(d)}`);
-  }
 
   // Hoofdstuk
   const idx = stopIndexAt(t);
@@ -592,12 +531,10 @@ function update(force = false) {
     state.currentStop = idx;
     const s = list[Math.max(0, idx)];
     el.chapter.textContent = s?.titel ?? T('app_titel', 'De Oudegracht');
-    [...el.marks.querySelectorAll('.mark')].forEach((m, i) => {
-      m.classList.toggle('is-passed', i < idx);
-      m.classList.toggle('is-current', i === idx);
-      if (i === idx) m.setAttribute('aria-current', 'step'); else m.removeAttribute('aria-current');
+    mapPts.forEach((p, i) => {
+      p.classList.toggle('is-passed', i < idx);
+      p.classList.toggle('is-current', i === idx);
     });
-    mapPts.forEach((p, i) => p.classList.toggle('is-passed', i <= idx));
     el.minimap.setAttribute('aria-label', `${T('label_kaart', 'Kaart van de route')}: ${el.chapter.textContent}`);
     if (state.interactive && idx >= 0) announce(`${T('label_hoofdstuk', 'Nu:')} ${list[idx].titel}`);
   }
@@ -628,10 +565,29 @@ function update(force = false) {
     }
   }
 
-  // Mini-map
+  // Positie van de boot op de kaart
   if (mapMe) {
     const p = mapPosition(t);
-    mapMe.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`);
+    mapMe.style.left = `${p.x}%`;
+    mapMe.style.top = `${p.y}%`;
+
+    // Naam van de stop waar de boot bij is (of bijna is)
+    const li = labelStopAt(t);
+    const s = list[li];
+    if (s && state.labelStop !== li) {
+      state.labelStop = li;
+      mapLabel.textContent = kortLabel(s);
+      mapLabel.style.top = `${s.y}%`;
+      // Rechts van het punt, of links als het punt rechts op de kaart ligt
+      mapLabel.classList.toggle('map-label--left', s.x > 55);
+      mapLabel.style.left = s.x > 55 ? '' : `${s.x}%`;
+      mapLabel.style.right = s.x > 55 ? `${100 - s.x}%` : '';
+      mapLabel.hidden = false;
+      mapPts.forEach((p, i) => p.classList.toggle('is-labelled', i === li));
+    } else if (!s && state.labelStop !== -1) {
+      state.labelStop = -1;
+      mapLabel.hidden = true;
+    }
   }
 
   // Pijlen uitschakelen waar ze niets doen
@@ -675,7 +631,6 @@ el.dlgIntro.addEventListener('close', () => {
   startInteractive();
   blip('close');
 });
-el.help.addEventListener('click', () => showIntro(true));
 
 let idleWarnTimer = 0;
 let idleResetTimer = 0;
@@ -701,7 +656,7 @@ async function resetToAttract() {
   setSound(false);
   state.subsOn = true;
   if (state.lang !== state.defaultLang) await loadLanguage(state.defaultLang, { keepTime: false });
-  updateSubtitles();
+
   seek(0);
   safePlay();
   showIntro(false);
@@ -717,12 +672,22 @@ el.stillHere.addEventListener('click', resetIdle);
 // ---------------------------------------------------------------- knoppen
 
 el.play.addEventListener('click', togglePlay);
+
+// Volledig scherm (in kioskmodus is de browser al schermvullend; dan is de knop niet nodig maar onschadelijk)
+if (document.fullscreenEnabled) {
+  el.fullscreen.hidden = false;
+  el.fullscreen.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(() => {});
+  });
+  document.addEventListener('fullscreenchange', () => {
+    el.fullscreen.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
+  });
+}
 el.next.addEventListener('click', nextStop);
 el.prev.addEventListener('click', prevStop);
 el.hotspot.addEventListener('click', () => openStop(state.hotspotStop >= 0 ? state.hotspotStop : state.currentStop));
 el.hotspot.addEventListener('blur', () => { if (state.hotspotStop < 0) el.hotspot.hidden = true; });
-el.sound.addEventListener('click', () => setSound(!state.soundOn));
-el.subs.addEventListener('click', () => { state.subsOn = !state.subsOn; updateSubtitles(); });
 el.colofon.addEventListener('click', () => {
   state.resumeAfterDialog = isPlaying();
   el.dlgColofon.showModal();
@@ -748,7 +713,7 @@ el.listen.addEventListener('click', () => {
 document.addEventListener('keydown', (ev) => {
   if (!state.interactive || document.querySelector('dialog[open]')) return;
   const tag = document.activeElement?.tagName;
-  if (document.activeElement === el.track || tag === 'BUTTON' && (ev.key === ' ' || ev.key === 'Enter')) return;
+  if (tag === 'BUTTON' && (ev.key === ' ' || ev.key === 'Enter')) return;
   if (ev.key === ' ') { ev.preventDefault(); togglePlay(); }
   else if (ev.key === 'ArrowRight') { ev.preventDefault(); nextStop(); }
   else if (ev.key === 'ArrowLeft') { ev.preventDefault(); prevStop(); }

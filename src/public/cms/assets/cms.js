@@ -63,14 +63,8 @@
       Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
       return n;
     };
-    // Water/route door de bestaande stops
+    // Andere stops ter oriëntatie op de (echte) kaart
     const others = points.filter((p) => !p.self);
-    if (others.length > 1) {
-      picker.append(el('polyline', {
-        points: others.map((p) => `${p.x},${p.y}`).join(' '),
-        fill: 'none', stroke: '#7fa6b8', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-      }));
-    }
     others.forEach((p) => picker.append(el('circle', { cx: p.x, cy: p.y, r: 2, fill: '#010044' })));
     const marker = el('g', {});
     marker.append(el('circle', { r: 4.5, fill: '#b2910a', stroke: '#010044', 'stroke-width': 1.2 }));

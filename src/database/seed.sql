@@ -44,7 +44,7 @@ INSERT INTO teksten (taal_id, sleutel, waarde) VALUES
   (2, 'knop_pauze', 'Pause'),
   (2, 'knop_geluid_aan', 'Sound on'),
   (2, 'knop_geluid_uit', 'Sound off'),
-  (2, 'knop_ondertitels', 'Subtitles'),
+
   (2, 'knop_colofon', 'Info'),
   (2, 'knop_hulp', 'How does this work?'),
   (2, 'knop_meer', 'Tap for more'),
@@ -61,4 +61,6 @@ INSERT INTO teksten (taal_id, sleutel, waarde) VALUES
   (1, 'label_afbeelding', 'Afbeelding {n} van {totaal}'),
   (1, 'label_bron', 'Beeld: Het Utrechts Archief'),
   (2, 'label_afbeelding', 'Image {n} of {totaal}'),
-  (2, 'label_bron', 'Image: Het Utrechts Archief');
+  (2, 'label_bron', 'Image: Het Utrechts Archief'),
+  (1, 'knop_volledig_scherm', 'Volledig scherm'),
+  (2, 'knop_volledig_scherm', 'Full screen');

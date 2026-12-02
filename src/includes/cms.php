@@ -63,8 +63,8 @@ function cms_header(string $title, string $active, array $user): void
   <div class="layout">
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand__logo">Het Utrechts<br>Archief</span>
-        <span class="brand__app"><span aria-hidden="true">/ /</span> CMS Oudegracht</span>
+        <span class="brand__logo" role="img" aria-label="Het Utrechts Archief"><span class="wm wm--sl" aria-hidden="true">Het</span><span class="wm" aria-hidden="true">Utrechts</span><span class="wm wm--sl" aria-hidden="true">Archief</span><span class="wm wm--rule" aria-hidden="true"></span><span class="wm wm--rule" aria-hidden="true"></span></span>
+        <span class="brand__app">CMS Oudegracht</span>
       </div>
       <nav aria-label="CMS-menu">
         <ul class="menu">

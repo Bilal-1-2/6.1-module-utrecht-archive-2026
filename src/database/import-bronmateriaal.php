@@ -5,7 +5,8 @@
  * Gebruik (Docker):
  *   docker exec apache-base php /var/www/html/6.1-module-utrecht-archive-2026/src/database/import-bronmateriaal.php --vervang
  *
- * --vervang  verwijdert eerst alle bestaande stops (nodig als er al stops zijn).
+ * --vervang      verwijdert eerst alle bestaande stops (nodig als er al stops zijn).
+ * --alleen-demo  maakt alleen public/assets/data/demo-content.json opnieuw (database blijft ongewijzigd).
  *
  * Mediabestanden die al bestaan (zelfde bestandsnaam) worden hergebruikt, zodat het script
  * veilig opnieuw kan worden uitgevoerd. Daarna wordt ook public/assets/data/demo-content.json
@@ -24,6 +25,7 @@ require_once __DIR__ . '/../includes/i18n.php';
 
 $data = require __DIR__ . '/bronmateriaal.php';
 $replace = in_array('--vervang', $argv, true);
+$demoOnly = in_array('--alleen-demo', $argv, true);   // alleen demo-content.json opnieuw maken
 
 function out(string $msg): void { fwrite(STDOUT, $msg . PHP_EOL); }
 function fail(string $msg): never { fwrite(STDERR, 'FOUT: ' . $msg . PHP_EOL); exit(1); }
@@ -37,7 +39,7 @@ foreach (['nl', 'en'] as $code) {
 }
 
 $existing = (int) q('SELECT COUNT(*) FROM stops')->fetchColumn();
-if ($existing > 0 && !$replace) {
+if ($existing > 0 && !$replace && !$demoOnly) {
     fail("Er zijn al $existing stops. Gebruik --vervang om ze te vervangen door het bronmateriaal.");
 }
 if (!is_file($data['video']['bestand'])) {
@@ -65,6 +67,7 @@ function import_media(string $source, string $name, string $type, string $mime, 
     return (int) db()->lastInsertId();
 }
 
+if (!$demoOnly) {
 $pdo = db();
 $pdo->beginTransaction();
 try {
@@ -116,8 +119,8 @@ try {
             [$videoId, $s['tijd'], $s['x'], $s['y'], $i + 1]);
         $stopId = (int) $pdo->lastInsertId();
         foreach (['nl', 'en'] as $code) {
-            q('INSERT INTO stop_vertalingen (stop_id, taal_id, titel, tekst) VALUES (?, ?, ?, ?)',
-                [$stopId, $talen[$code], $s[$code]['titel'], $s[$code]['tekst']]);
+            q('INSERT INTO stop_vertalingen (stop_id, taal_id, titel, korte_titel, tekst) VALUES (?, ?, ?, ?, ?)',
+                [$stopId, $talen[$code], $s[$code]['titel'], mb_substr($s['kort'][$code] ?? '', 0, 15), $s[$code]['tekst']]);
         }
         foreach ($s['afbeeldingen'] as $n => $file) {
             q('INSERT INTO stop_afbeeldingen (stop_id, media_id, volgorde) VALUES (?, ?, ?)', [$stopId, $mediaIds[$file], $n + 1]);
@@ -137,6 +140,8 @@ try {
     $pdo->rollBack();
     fail($ex->getMessage());
 }
+
+} // einde databaseimport
 
 // ---------- demo-content.json (terugval zonder PHP) ----------
 $demo = [
@@ -172,7 +177,7 @@ foreach (['nl', 'en'] as $code) {
     }
     $stopsT = [];
     foreach ($data['stops'] as $i => $s) {
-        $stopsT[(string) ($i + 1)] = $s[$code];
+        $stopsT[(string) ($i + 1)] = $s[$code] + ['kort' => $s['kort'][$code] ?? ''];
     }
     $alts = [];
     foreach ($data['afbeeldingen'] as $file => $img) {

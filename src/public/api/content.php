@@ -75,6 +75,7 @@ try {
         $stopRows = q(
             'SELECT s.id, s.tijd_sec, s.kaart_x, s.kaart_y,
                     COALESCE(sv.titel, sd.titel) AS titel,
+                    COALESCE(NULLIF(sv.korte_titel, \'\'), NULLIF(sd.korte_titel, \'\'), \'\') AS kort,
                     COALESCE(sv.tekst, sd.tekst) AS tekst,
                     snd.bestandsnaam AS geluid
              FROM stops s
@@ -113,6 +114,8 @@ try {
                 'x'            => (float) $s['kaart_x'],
                 'y'            => (float) $s['kaart_y'],
                 'titel'        => $s['titel'],
+                // Naam op de kaart: max. 15 tekens (anders de titel ingekort)
+                'kort'         => $s['kort'] !== '' ? $s['kort'] : mb_strimwidth($s['titel'], 0, 15, '…'),
                 'tekst'        => $s['tekst'],
                 'afbeeldingen' => $gallery[(int) $s['id']] ?? [],
                 'geluid'       => media_url($s['geluid']),

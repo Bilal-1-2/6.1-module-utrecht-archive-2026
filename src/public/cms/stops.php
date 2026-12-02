@@ -99,6 +99,7 @@ if ($actie === 'nieuw' || $actie === 'bewerk') {
             $lid = (int) $l['id'];
             $trans[$lid] = [
                 'titel' => post_str('titel_' . $lid, 120),
+                'korte_titel' => post_str('kort_' . $lid, 15),
                 'tekst' => post_str('tekst_' . $lid, 5000),
             ];
             $t = $trans[$lid];
@@ -167,9 +168,9 @@ if ($actie === 'nieuw' || $actie === 'bewerk') {
                         q('DELETE FROM stop_vertalingen WHERE stop_id = ? AND taal_id = ?', [$stopId, $lid]);
                         continue;
                     }
-                    q('INSERT INTO stop_vertalingen (stop_id, taal_id, titel, tekst) VALUES (?, ?, ?, ?)
-                       ON DUPLICATE KEY UPDATE titel = VALUES(titel), tekst = VALUES(tekst)',
-                        [$stopId, $lid, $t['titel'], $t['tekst']]);
+                    q('INSERT INTO stop_vertalingen (stop_id, taal_id, titel, korte_titel, tekst) VALUES (?, ?, ?, ?, ?)
+                       ON DUPLICATE KEY UPDATE titel = VALUES(titel), korte_titel = VALUES(korte_titel), tekst = VALUES(tekst)',
+                        [$stopId, $lid, $t['titel'], $t['korte_titel'], $t['tekst']]);
                 }
                 q('DELETE FROM stop_afbeeldingen WHERE stop_id = ?', [$stopId]);
                 foreach ($gallery as $n => $mid) {
@@ -226,7 +227,7 @@ if ($actie === 'nieuw' || $actie === 'bewerk') {
         <fieldset class="card">
           <legend>Positie op de mini-map</legend>
           <p class="hint" id="kaart-hint">Tik of klik op de kaart, of vul de getallen in (0 = links/boven, 100 = rechts/onder).</p>
-          <svg class="map-picker" id="map-picker" viewBox="0 0 100 100" data-points="<?= e(json_encode($others)) ?>" data-x="#kaart_x" data-y="#kaart_y" role="img" aria-label="Kaart van de route; de gekozen positie is gemarkeerd"></svg>
+          <svg class="map-picker" id="map-picker" viewBox="0 0 100 100" preserveAspectRatio="none" data-points="<?= e(json_encode($others)) ?>" data-x="#kaart_x" data-y="#kaart_y" role="img" aria-label="Kaart van de route; de gekozen positie is gemarkeerd"></svg>
           <div class="grid-2 grid-2--tight">
             <div class="field">
               <label for="kaart_x">Horizontaal (x)</label>
@@ -249,6 +250,11 @@ if ($actie === 'nieuw' || $actie === 'bewerk') {
           <div class="field">
             <label for="titel_<?= $lid ?>">Titel</label>
             <input id="titel_<?= $lid ?>" name="titel_<?= $lid ?>" type="text" maxlength="120" value="<?= e($t['titel']) ?>"<?= isset($errors['titel_' . $lid]) ? ' aria-invalid="true"' : '' ?>>
+          </div>
+          <div class="field">
+            <label for="kort_<?= $lid ?>">Korte naam op de kaart</label>
+            <p class="hint" id="kort-hint-<?= $lid ?>">Maximaal 15 tekens, bijvoorbeeld "Maartensbrug". Leeg = de titel wordt ingekort.</p>
+            <input id="kort_<?= $lid ?>" name="kort_<?= $lid ?>" type="text" maxlength="15" value="<?= e($t['korte_titel'] ?? '') ?>" aria-describedby="kort-hint-<?= $lid ?>">
           </div>
           <div class="field">
             <label for="tekst_<?= $lid ?>">Tekst</label>
