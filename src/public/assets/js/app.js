@@ -8,23 +8,24 @@
  * F8  taalkeuze                F9  geluid (standaard uit)
  * F10 ondertitels
  */
-import { DemoFilm } from './demo-film.js?v=2026-12-01b';
 
 const CONFIG = {
   api: 'api/content.php',
   demo: 'assets/data/demo-content.json',
-  idleWarnAfter: 50_000,   // ms zonder aanraking → waarschuwing
-  idleResetAfter: 60_000,  // ms zonder aanraking → reset
   hotspotWindow: 45,       // s dat een hotspot maximaal zichtbaar blijft (anders tot de volgende stop)
   seekStep: 5,             // s per pijltoets op de tijdlijn
   dragFullWidth: 120,      // s die een sleepbeweging over de hele schermbreedte overbrugt
+  stopAutoClose: 15_000,   // ms zonder aanraking in het stop-paneel → paneel sluit en de film loopt verder
+  autoResumeAfter: 30_000, // ms dat de film gepauzeerd staat → film loopt vanzelf verder
+  slideInterval: 3_000,    // ms per beeld in de diavoorstelling van een stop (bij 2+ beelden)
+  mapShrinkAfter: 10_000,  // ms zonder aanraking op de vergrote kaart → kaart weer klein
 };
 
 const $ = (sel) => document.querySelector(sel);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const el = {
-  video: $('#video'), film: $('#film'), screen: $('#screen'),
+  video: $('#video'), screen: $('#screen'),
   scrub: $('#scrub'), scrubHint: $('#scrub-hint'), bubble: $('#scrub-bubble'), videoError: $('#video-error'),
   hotspot: $('#hotspot'), hotspotTitle: $('#hotspot-title'),
   prev: $('#btn-prev'), next: $('#btn-next'),
@@ -32,8 +33,7 @@ const el = {
   play: $('#btn-play'), playLabel: $('#play-label'),
   fullscreen: $('#btn-fullscreen'), colofon: $('#btn-colofon'),
 
-  minimap: $('#minimap'), chapter: $('#chapter-name'),
-  resetWarning: $('#reset-warning'), stillHere: $('#btn-still-here'),
+  minimap: $('#minimap'), mapBox: $('#minimap-box'), mapZoom: $('#btn-map-zoom'), chapter: $('#chapter-name'),
   dlgIntro: $('#dlg-intro'), start: $('#btn-start'),
   hotspotThumb: $('#hotspot-thumb'),
   dlgStop: $('#dlg-stop'), stopMedia: $('#stop-media'), stopImg: $('#stop-img'), stopCount: $('#stop-count'),
@@ -48,8 +48,7 @@ const state = {
   demoData: null,       // demo-content.json als de API niet bereikbaar is
   lang: null,
   defaultLang: null,
-  player: null,         // HTMLVideoElement of DemoFilm
-  isDemo: false,
+  player: null,         // HTMLVideoElement
   interactive: false,   // false = attract mode
   soundOn: false,
   subsOn: true,
@@ -125,7 +124,7 @@ function blip(kind = 'open') {
 /** De film heeft geen geluid van betekenis: geluid staat altijd uit (geen geluidsknop). */
 function setSound(on) {
   state.soundOn = on;
-  if (!state.isDemo) el.video.muted = !on;
+  el.video.muted = !on;
   if (!on) el.audio.pause();
   if (on) blip('tick');
 }
@@ -234,47 +233,38 @@ function renderLangButtons() {
 // ---------------------------------------------------------------- speler (F1/F10)
 
 function setupPlayer(video) {
-  if (state.player instanceof DemoFilm) state.player.destroy();
-  const useVideo = Boolean(video?.src);
-  state.isDemo = !useVideo;
-  el.video.hidden = !useVideo;
-  el.film.hidden = useVideo;
+  state.player = el.video;
   el.videoError.hidden = true;
+  el.video.replaceChildren();
+  el.video.muted = !state.soundOn;
+  el.video.loop = false;
 
-  if (useVideo) {
-    el.video.replaceChildren();
-    el.video.src = video.src;
-    if (video.poster) el.video.poster = video.poster;
-    (video.ondertitels || []).forEach((s) => {
-      const tr = document.createElement('track');
-
-      tr.srclang = s.lang;
-      tr.label = s.label;
-      tr.src = s.src;
-      el.video.append(tr);
-    });
-    el.video.muted = !state.soundOn;
-    el.video.loop = false;
-    state.player = el.video;
-    el.video.addEventListener('error', onVideoError, { once: true });
-    el.video.addEventListener('loadedmetadata', () => {
- 
-
-    }, { once: true });
-  } else {
-    state.player = new DemoFilm(el.film, video?.duur || 240);
+  if (!video?.src) {
+    el.video.removeAttribute('src');
+    el.video.load();
+    onVideoError();
+    return;
   }
-  state.player.addEventListener('ended', onEnded);
+
+  el.video.src = video.src;
+  if (video.poster) el.video.poster = video.poster;
+  (video.ondertitels || []).forEach((s) => {
+    const tr = document.createElement('track');
+    tr.srclang = s.lang;
+    tr.label = s.label;
+    tr.src = s.src;
+    el.video.append(tr);
+  });
+  el.video.addEventListener('error', onVideoError, { once: true });
 }
 
 function onVideoError() {
-  // De film is niet af te spelen: val terug op de demo-film zodat de stops bruikbaar blijven.
+  // De film is niet af te spelen (of er is nog geen video gekoppeld): toon een melding.
   el.videoError.hidden = false;
   el.videoError.textContent = T('fout_video', 'De film kan nu niet worden afgespeeld.');
-  setupPlayer({ ...state.content.video, src: null });
-
-  safePlay();
 }
+
+el.video.addEventListener('ended', () => onEnded());
 
 function onEnded() {
   // Op een expositiescherm loopt de film door: terug naar het begin.
@@ -352,7 +342,25 @@ function openStop(index) {
   el.dlgStop.showModal();
   el.dlgStop.scrollTop = 0;
   blip('open');
+  armStopAutoClose();
 }
+
+// Het stop-paneel sluit vanzelf na CONFIG.stopAutoClose zonder aanraking; daarna loopt de film verder.
+let stopAutoCloseTimer = 0;
+function armStopAutoClose() {
+  clearTimeout(stopAutoCloseTimer);
+  stopAutoCloseTimer = setTimeout(() => {
+    if (!el.dlgStop.open) return;
+    // Nog aan het voorlezen? Dan wachten we tot het geluid klaar is.
+    if (!el.audio.paused) { armStopAutoClose(); return; }
+    state.resumeAfterDialog = true;
+    el.dlgStop.close();
+  }, CONFIG.stopAutoClose);
+}
+['pointerdown', 'keydown', 'wheel', 'scroll'].forEach((type) => {
+  el.dlgStop.addEventListener(type, () => { if (el.dlgStop.open) armStopAutoClose(); }, { passive: true, capture: true });
+});
+el.dlgStop.addEventListener('close', () => clearTimeout(stopAutoCloseTimer));
 
 /**
  * Mozaïek van vierkante kleurvlakjes en archiefbeelden (huisstijlelement uit de manual),
@@ -380,8 +388,13 @@ function renderMosaic() {
   }));
 }
 
-/** Archiefbeelden bij een stop: groot beeld + miniatuurknoppen (geen swipe nodig). */
+/** Archiefbeelden bij een stop: groot beeld + miniatuurknoppen (geen swipe nodig). Bij 2+ beelden: diavoorstelling. */
+let slideTimer = 0;
+function stopSlideshow() { clearInterval(slideTimer); slideTimer = 0; }
+el.dlgStop.addEventListener('close', stopSlideshow);
+
 function renderGallery(images) {
+  stopSlideshow();
   el.stopMedia.hidden = images.length === 0;
   el.stopThumbs.replaceChildren();
   el.stopThumbs.hidden = images.length < 2;
@@ -390,8 +403,18 @@ function renderGallery(images) {
     return;
   }
   const label = (n) => T('label_afbeelding', 'Afbeelding {n} van {totaal}').replace('{n}', n).replace('{totaal}', images.length);
+  let current = 0;
+  const startSlideshow = () => {
+    stopSlideshow();
+    if (images.length < 2) return;
+    slideTimer = setInterval(() => show((current + 1) % images.length), CONFIG.slideInterval);
+  };
   const show = (i) => {
+    current = i;
     const img = images[i];
+    el.stopImg.classList.remove('is-entering');
+    void el.stopImg.offsetWidth;            // animatie opnieuw starten
+    el.stopImg.classList.add('is-entering');
     el.stopImg.src = img.src;
     el.stopImg.alt = img.alt || '';
     el.stopCount.textContent = images.length > 1 ? `${label(i + 1)} ·` : '';
@@ -408,11 +431,13 @@ function renderGallery(images) {
     t.alt = '';
     t.loading = 'lazy';
     b.append(t);
-    b.addEventListener('click', () => { show(i); blip('tick'); });
+    // Tik op een miniatuur: dat beeld tonen; de diavoorstelling telt vanaf daar opnieuw
+    b.addEventListener('click', () => { show(i); startSlideshow(); blip('tick'); });
     li.append(b);
     el.stopThumbs.append(li);
   });
   show(0);
+  startSlideshow();
 }
 
 // ---------------------------------------------------------------- slepen over het beeld
@@ -489,6 +514,24 @@ function renderMap() {
   mapLabel.hidden = true;
   layer.append(mapMe, mapLabel);
 }
+
+// Kaart vergroten: knop in de kaart. Zonder aanraking op de kaart gaat hij na CONFIG.mapShrinkAfter weer terug.
+let mapShrinkTimer = 0;
+function setMapLarge(on) {
+  clearTimeout(mapShrinkTimer);
+  el.mapBox.classList.toggle('is-large', on);
+  el.mapZoom.setAttribute('aria-expanded', String(on));
+  if (on) mapShrinkTimer = setTimeout(() => setMapLarge(false), CONFIG.mapShrinkAfter);
+}
+el.mapZoom.addEventListener('click', (ev) => {
+  ev.stopPropagation();
+  setMapLarge(!el.mapBox.classList.contains('is-large'));
+  blip('tick');
+});
+el.mapBox.addEventListener('pointerdown', (ev) => {
+  if (ev.target.closest('#btn-map-zoom')) return;
+  if (el.mapBox.classList.contains('is-large')) setMapLarge(true);   // timer opnieuw starten
+});
 
 /** Welke stop krijgt een naam op de kaart: de stop waar de boot bijna is, anders de huidige. */
 function labelStopAt(t) {
@@ -595,9 +638,22 @@ function update(force = false) {
 }
 
 function loop(now) {
-  if (state.player instanceof DemoFilm) state.player.tick(now);
   update();
+  checkAutoResume(now);
   requestAnimationFrame(loop);
+}
+
+// Staat de film CONFIG.autoResumeAfter stil (zonder open paneel of sleepbeweging), dan loopt hij vanzelf verder.
+let pausedSince = 0;
+function checkAutoResume(now) {
+  const waiting = state.interactive && state.player && !isPlaying()
+    && !state.dragging && !document.querySelector('dialog[open]');
+  if (!waiting) { pausedSince = 0; return; }
+  if (!pausedSince) pausedSince = now;
+  else if (now - pausedSince >= CONFIG.autoResumeAfter) {
+    pausedSince = 0;
+    safePlay();
+  }
 }
 
 // ---------------------------------------------------------------- start, hulp en reset (F2/F3/F4)
@@ -624,49 +680,13 @@ function startInteractive() {
     el.scrubHint.classList.add('is-shown');
     setTimeout(() => el.scrubHint.classList.remove('is-shown'), 6000);
   }
-  resetIdle();
 }
 
+// Geen automatische reset: de film loopt eindeloos door (zie onEnded).
+// Het startscherm verschijnt alleen bij het (her)laden van de pagina.
 el.dlgIntro.addEventListener('close', () => {
   startInteractive();
   blip('close');
-});
-
-let idleWarnTimer = 0;
-let idleResetTimer = 0;
-function resetIdle() {
-  clearTimeout(idleWarnTimer);
-  clearTimeout(idleResetTimer);
-  if (!el.resetWarning.hidden) el.resetWarning.hidden = true;
-  if (!state.interactive) return;
-  idleWarnTimer = setTimeout(showResetWarning, CONFIG.idleWarnAfter);
-  idleResetTimer = setTimeout(resetToAttract, CONFIG.idleResetAfter);
-}
-
-function showResetWarning() {
-  el.resetWarning.hidden = false;
-  el.stillHere.focus();
-  blip('alert');
-}
-
-async function resetToAttract() {
-  el.resetWarning.hidden = true;
-  [el.dlgStop, el.dlgColofon].forEach((d) => d.open && d.close());
-  el.audio.pause();
-  setSound(false);
-  state.subsOn = true;
-  if (state.lang !== state.defaultLang) await loadLanguage(state.defaultLang, { keepTime: false });
-
-  seek(0);
-  safePlay();
-  showIntro(false);
-}
-
-el.stillHere.addEventListener('click', resetIdle);
-['pointerdown', 'keydown', 'wheel'].forEach((type) => {
-  document.addEventListener(type, () => {
-    if (state.interactive && el.resetWarning.hidden) resetIdle();
-  }, { passive: true, capture: true });
 });
 
 // ---------------------------------------------------------------- knoppen

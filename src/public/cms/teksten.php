@@ -23,7 +23,7 @@ $taalId = (int) $taal['id'];
 $self = url('cms/teksten.php?taal=' . rawurlencode($taal['code']));
 
 // Lange teksten krijgen een tekstvak; de rest een invoerveld.
-const LANGE_TEKSTEN = ['intro_tekst', 'colofon_tekst', 'reset_melding', 'fout_video'];
+const LANGE_TEKSTEN = ['intro_tekst', 'colofon_tekst', 'fout_video'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();

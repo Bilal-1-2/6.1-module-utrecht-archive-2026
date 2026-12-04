@@ -5,17 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>De Oudegracht – Het Utrechts Archief</title>
   <meta name="description" content="Interactieve film over de Oudegracht voor de expositie van Het Utrechts Archief.">
-  <link rel="stylesheet" href="assets/css/app.css?v=2026-12-01c">
-  <script type="module" src="assets/js/app.js?v=2026-12-01c"></script>
+  <link rel="stylesheet" href="assets/css/app.css?v=2026-12-02b">
+  <script type="module" src="assets/js/app.js?v=2026-12-02b"></script>
 </head>
 <body class="is-loading">
   <a class="skip-link" href="#bediening">Naar de bediening</a>
 
   <main class="stage" id="stage">
-    <!-- Beeld: echte video, of een getekende demo-film zolang de video nog niet is aangeleverd -->
+    <!-- Beeld: de video uit het CMS -->
     <div class="screen" id="screen">
-      <video id="video" class="screen__video" playsinline muted preload="auto" hidden></video>
-      <canvas id="film" class="screen__film" aria-hidden="true" hidden></canvas>
+      <video id="video" class="screen__video" playsinline muted preload="auto"></video>
       <div class="screen__shade" aria-hidden="true"></div>
 
       <!-- Sleepvlak: horizontaal slepen verplaatst het tijdstip. Knoppen zijn altijd het alternatief. -->
@@ -61,9 +60,14 @@
 
     <section class="controls" id="bediening" aria-label="Bediening">
       <!-- Mini-map linksonder. Tik op een punt om naar die plek te gaan; de pijlknoppen zijn het alternatief. -->
-      <figure class="minimap">
+      <figure class="minimap" id="minimap-box">
         <!-- Echte kaart van de route (OpenStreetMap), lokaal opgeslagen zodat hij ook offline werkt -->
         <img class="minimap__img" src="assets/img/kaart-oudegracht.png" alt="">
+        <!-- Kaart groter/kleiner; gaat na 10 s zonder aanraking vanzelf terug -->
+        <button class="btn btn--light btn--icon minimap__zoom" id="btn-map-zoom" type="button" aria-expanded="false" data-label="knop_kaart" aria-label="Kaart groter of kleiner">
+          <svg class="icon-grow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+          <svg class="icon-shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-6V5M5 13h6v6M13 11l7-7M11 13l-7 7"/></svg>
+        </button>
         <div class="minimap__layer" id="minimap" role="img" data-label="label_kaart" aria-label="Kaart van de route"></div>
         <figcaption class="minimap__credit">© OpenStreetMap</figcaption>
       </figure>
@@ -85,11 +89,6 @@
         </p>
       </div>
     </section>
-
-    <div class="reset-warning" id="reset-warning" role="alertdialog" aria-labelledby="reset-text" hidden>
-      <p id="reset-text" data-text="reset_melding">Niemand aan het scherm? Over 10 seconden begint de film opnieuw.</p>
-      <button class="btn btn--gold" id="btn-still-here" type="button" data-text="knop_nog_hier">Ik ben er nog</button>
-    </div>
   </main>
 
   <!-- Start-pop-up / attract mode: de film speelt erachter stil door -->

@@ -28,7 +28,7 @@ cms_header('Dashboard', 'index', $user);
   Wijzigingen zijn zichtbaar na de volgende automatische reset of als de pagina opnieuw wordt geladen.</p>
 
 <?php if (!$video || !$video['bestand']): ?>
-  <p class="melding melding--let-op"><strong>Nog geen video: </strong>de applicatie toont nu een getekende demo-film.
+  <p class="melding melding--let-op"><strong>Nog geen video: </strong>de applicatie toont nu een melding in plaats van de film.
     <a href="<?= e(url('cms/media.php')) ?>">Upload of kies de video</a>.</p>
 <?php endif; ?>
 

@@ -252,7 +252,8 @@
                 "fout_video": "De film kan nu niet worden afgespeeld. Je kunt de stops wel bekijken met de pijlen.",
                 "label_afbeelding": "Afbeelding {n} van {totaal}",
                 "label_bron": "Beeld: Het Utrechts Archief",
-                "knop_volledig_scherm": "Volledig scherm"
+                "knop_volledig_scherm": "Volledig scherm",
+                "knop_kaart": "Kaart groter of kleiner"
             },
             "alts": {
                 "hua-1-1.jpg": "Uitzicht vanaf de Gaardbrug over de Oudegracht, met fietsen en bloembakken op de brugleuning.",
@@ -355,7 +356,8 @@
                 "fout_video": "The film cannot be played right now. You can still view the stops with the arrows.",
                 "label_afbeelding": "Image {n} of {totaal}",
                 "label_bron": "Image: Het Utrechts Archief",
-                "knop_volledig_scherm": "Full screen"
+                "knop_volledig_scherm": "Full screen",
+                "knop_kaart": "Make map bigger or smaller"
             },
             "alts": {
                 "hua-1-1.jpg": "View from the Gaardbrug along the Oudegracht, with bicycles and flower boxes on the bridge railing.",

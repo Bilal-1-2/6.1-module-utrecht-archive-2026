@@ -66,7 +66,7 @@ svg .fill { fill: currentColor; stroke: none; }
 /* ---------- Podium en beeld ---------- */
 .stage { position: fixed; inset: 0; overflow: hidden; background: #000; }
 .screen { position: absolute; inset: 0; }
-.screen__video, .screen__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b0a2a; }
+.screen__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b0a2a; }
 /* Schermvullend: de film vult het hele scherm (liggend); de bediening ligt eroverheen */
 .screen__video { background: #07062a; }
 .screen__video::cue { font-size: 1.15em; background: rgb(1 0 68 / .85); color: #fff; }
@@ -214,14 +214,6 @@ svg .fill { fill: currentColor; stroke: none; }
 .chapter__label { display: block; font-size: .75em; color: var(--goud-licht); text-transform: uppercase; letter-spacing: .06em; }
 .chapter__name { display: block; font-size: 1.15em; font-weight: 700; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Waarschuwing vóór de reset */
-.reset-warning {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6;
-  width: min(30em, 90vw); padding: 1.5em; text-align: center;
-  background: var(--paars); border: 4px solid var(--goud); border-radius: var(--radius);
-  box-shadow: 0 1em 3em rgb(0 0 0 / .5);
-}
-.reset-warning p { margin: 0 0 1em; font-size: 1.2em; }
 
 /* Attract mode: bediening verborgen zolang de start-pop-up open is */
 body:not(.is-interactive) .controls,
@@ -298,7 +290,7 @@ body:not(.is-interactive) .topbar__actions { visibility: hidden; }
 }
 /* Staand scherm: de 4:3-film past dan niet schermvullend; toon hem volledig */
 @media (orientation: portrait) {
-  .screen__video, .screen__film { object-fit: contain; }
+  .screen__video { object-fit: contain; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -383,7 +375,6 @@ body:not(.is-interactive) .topbar__actions { visibility: hidden; }
 .panel__figure img { background: var(--paars); }
 .panel__caption { font-style: italic; }
 .thumb { border-radius: 0; }
-.reset-warning { border-radius: 0; border: 0; border-top: .55em solid var(--goud); }
 
 /* Mozaïek van kleurvlakjes en archiefbeelden (kop van de start-pop-up en het colofon) */
 .mosaic { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 4px; background: var(--wit); }
@@ -401,3 +392,18 @@ body:not(.is-interactive) .topbar__actions { visibility: hidden; }
 .dialog__rule { margin: 1.25em 0 0; color: var(--paars); font-size: .8em; white-space: nowrap; overflow: hidden; letter-spacing: .04em; }
 .dialog__langs .btn--light { background: var(--wit); color: var(--paars); border-color: var(--paars); box-shadow: none; }
 .dialog__langs .btn--light[aria-pressed="true"] { background: var(--paars); color: var(--wit); }
+
+/* Kaart vergroten: knop rechtsboven in de kaart; de kaart groeit naar boven (bediening staat onderin) */
+.minimap { transition: width .35s var(--ease); }
+.minimap.is-large { width: min(34vw, calc(72dvh * 3 / 4)); }
+.minimap__zoom {
+  position: absolute; top: 10px; right: 4px; z-index: 4;
+  min-width: 0; min-height: 0; width: max(44px, calc(var(--tap) * .8)); height: max(44px, calc(var(--tap) * .8));
+}
+.minimap__zoom .icon-shrink, .minimap__zoom[aria-expanded="true"] .icon-grow { display: none; }
+.minimap__zoom[aria-expanded="true"] .icon-shrink { display: block; }
+.minimap.is-large .map-label { font-size: .95em; }
+
+/* Diavoorstelling in het stop-paneel: zachte overgang tussen beelden */
+.panel__figure img.is-entering { animation: slide-in .5s var(--ease); }
+@keyframes slide-in { from { opacity: 0; } }

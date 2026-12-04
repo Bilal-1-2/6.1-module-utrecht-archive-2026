@@ -207,7 +207,7 @@ if ($actie === 'nieuw' || $actie === 'bewerk') {
             <video class="preview-video" id="preview-video" src="<?= e(media_url($video['bestand'])) ?>" controls preload="metadata" muted></video>
             <button class="btn" type="button" data-take-time="#tijd" data-video="#preview-video">Huidige tijd van de video overnemen</button>
           <?php else: ?>
-            <p class="hint">Er is nog geen videobestand gekoppeld; vul het tijdstip zelf in. De demo-film duurt <?= e(format_time((float) $video['duur_sec'])) ?>.</p>
+            <p class="hint">Er is nog geen videobestand gekoppeld; vul het tijdstip zelf in. De ingestelde duur is <?= e(format_time((float) $video['duur_sec'])) ?>.</p>
           <?php endif; ?>
           <div class="field">
             <label for="tijd">Tijdstip (minuten:seconden)</label>

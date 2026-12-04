@@ -174,7 +174,7 @@ form_errors($errors);
         <?php if ($video && $video['bestand']): ?>
           <video class="preview-video" id="video-preview" src="<?= e(media_url($video['bestand'])) ?>"<?= $video['poster'] ? ' poster="' . e(media_url($video['poster'])) . '"' : '' ?> controls preload="metadata" muted data-duration-target="#duur"></video>
         <?php else: ?>
-          <div class="placeholder">Nog geen video gekoppeld. De applicatie toont een getekende demo-film.</div>
+          <div class="placeholder">Nog geen video gekoppeld. De applicatie toont een melding in plaats van de film.</div>
         <?php endif; ?>
       </div>
       <div>
@@ -184,7 +184,7 @@ form_errors($errors);
         </div>
         <div class="field">
           <label for="media_id">Videobestand</label>
-          <?= media_select('media_id', 'video', isset($video['media_id']) ? (int) $video['media_id'] : null, '— geen (demo-film) —') ?>
+          <?= media_select('media_id', 'video', isset($video['media_id']) ? (int) $video['media_id'] : null, '— geen video —') ?>
         </div>
         <div class="field">
           <label for="video_upload">Of upload een nieuwe video</label>

@@ -63,4 +63,6 @@ INSERT INTO teksten (taal_id, sleutel, waarde) VALUES
   (2, 'label_afbeelding', 'Image {n} of {totaal}'),
   (2, 'label_bron', 'Image: Het Utrechts Archief'),
   (1, 'knop_volledig_scherm', 'Volledig scherm'),
-  (2, 'knop_volledig_scherm', 'Full screen');
+  (2, 'knop_volledig_scherm', 'Full screen'),
+  (1, 'knop_kaart', 'Kaart groter of kleiner'),
+  (2, 'knop_kaart', 'Make map bigger or smaller');
